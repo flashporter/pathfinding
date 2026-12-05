@@ -1,0 +1,8 @@
+# Path Finding Demo smoke test. Lower screen = the 400x300 game at 0.8 scale (touch x,y = game x,y * 0.8).
+# start ("click to test")
+10 touch 160 120
+14 touch up
+# A = Move To Goal: the unit walks the path to the yellow goal (bottom right)
+40 btn A down
+42 btn A up
+# freeze 200 (the unit half way, the path drawn)

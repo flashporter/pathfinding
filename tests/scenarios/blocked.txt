@@ -1,0 +1,24 @@
+# Wall the unit in: no path, A does nothing; remove the wall, A walks again; B stops it half way;
+# Y puts it back to the start; SELECT quits to the menu.
+# expect-uncaught TypeError: Error #1009
+#   Move To Goal with the start walled in: findPath gives null and Flixel 2.55's own
+#   FlxObject.followPath reads null.nodes (the same TypeError in Flash Player, which goes on)
+10 touch 160 120
+14 touch up
+# tile (1,0) = game 18,6 -> touch 14,5: with the walls below, the start tile is closed
+30 touch 14 5
+34 touch up
+50 btn A down
+52 btn A up
+# remove it again, then go
+80 touch 14 5
+84 touch up
+100 btn A down
+102 btn A up
+# stop half way
+220 btn B down
+222 btn B up
+# back to the start
+260 btn Y down
+262 btn Y up
+# freeze 300 (stopped, then put back to the start)

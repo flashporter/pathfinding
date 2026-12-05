@@ -1,0 +1,7 @@
+# freeze 160
+# the unit walking its path with the 3D slider up: both eyes (map behind, unit and path in front of it)
+slider 1.0
+10 touch 160 120
+14 touch up
+40 btn A down
+42 btn A up

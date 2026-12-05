@@ -1,0 +1,27 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "pathfinding",
+  "title": "Path Finding Demo",
+  "description": "Flixel FlxTilemap.findPath demo",
+  "author": "mightiesthero / FlashPorter",
+  "original_repo": "code.google.com/p/mightiesthero-flash-game-dev-tips (FlxPathFinding)",
+  "asset_root": "original/src",
+  "translated": {
+    "_like_native": "port.py check (translated) fails when a tests/scenarios picture differs from the native port's approved tests/golden one",
+    "like_native": true
+  },
+  "3ds": {
+    "keys": [
+      ["A", 65536, "MenuState", null],
+      ["A", 65536, "PlayState", "Move To Goal"],
+      ["B", 65536, "PlayState", "Stop Unit"],
+      ["Y", 65536, "PlayState", "Reset Unit"],
+      ["SELECT", 65536, "PlayState", "Quit"]
+    ],
+    "focus": {
+      "state": "PlayState",
+      "object": "_unit",
+      "dy": 0
+    }
+  }
+}

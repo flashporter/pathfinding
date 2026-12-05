@@ -1,0 +1,17 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "click to test",
+      "now": "press A to test",
+      "in": "MenuState",
+      "why": "the mouse button is A in the menu"
+    },
+    {
+      "was": "Click in map to\nplace or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path",
+      "now": "Tap the map below\nto place or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path",
+      "in": "PlayState",
+      "why": "the map is touched on the lower screen"
+    }
+  ]
+}
