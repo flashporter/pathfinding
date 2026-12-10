@@ -66,7 +66,7 @@ void PlayState_create(PlayState *self)
 	AS3_STORE_FIELD(FlxButton *, self, self->_btnQuit, FlxButton_new(320, 70, "Quit", any_fn(self, (void *)PlayState_backToMenu)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_btnQuit);
 	/* Add label for legend */
-	AS3_STORE_FIELD(FlxText *, self, self->_legends, FlxText_new(320, 90, 100, "Tap the map below\nto place or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path", true));
+	AS3_STORE_FIELD(FlxText *, self, self->_legends, FlxText_new(320, 90, 100, NativeText_lang("PlayState.create#5", "Click in map to\nplace or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path"), true));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_legends);
 }
 
