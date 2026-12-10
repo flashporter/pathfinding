@@ -48,7 +48,7 @@ Preloader *Preloader_new(void)
 
 void Preloader_ctor(Preloader *self)
 {
-	AS3_STORE_WB(const char *, self->className, "PathFindingDemo");
+	AS3_STORE_FIELD(const char *, self, self->className, "PathFindingDemo");
 	SUPER(FlxPreloader_ctor((FlxPreloader *)self));
 }
 

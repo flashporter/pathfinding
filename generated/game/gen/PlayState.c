@@ -43,30 +43,30 @@ void PlayState_create(PlayState *self)
 	FlxG_set_framerate(50);
 	FlxG_set_flashFramerate(50);
 	/* Load _datamap to _map and add to PlayState */
-	AS3_STORE_WB(FlxTilemap *, self->_map, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->_map, FlxTilemap_new());
 	_t1 = as3_obj_str(Embed_bytes(PlayState__dataMap)), FlxTilemap_loadMap((FlxTilemap *)self->_map, _t1, PlayState__imgTiles, AS3_UINT(self->TILE_WIDTH), AS3_UINT(self->TILE_HEIGHT), 0, 1, 1, 1);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_map);
 	/* Set goal coordinate and add goal to PlayState */
-	AS3_STORE_WB(FlxSprite *, self->_goal, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new((AS3_NN(FlxTilemap *, self->_map)->width - self->TILE_WIDTH), (AS3_NN(FlxTilemap *, self->_map)->height - self->TILE_HEIGHT), NULL)), AS3_UINT(self->TILE_WIDTH), AS3_UINT(self->TILE_HEIGHT), 0xffffff00u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_goal, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new((AS3_NN(FlxTilemap *, self->_map)->width - self->TILE_WIDTH), (AS3_NN(FlxTilemap *, self->_map)->height - self->TILE_HEIGHT), NULL)), AS3_UINT(self->TILE_WIDTH), AS3_UINT(self->TILE_HEIGHT), 0xffffff00u, false, NULL));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_goal);
 	/* Set unit smaller than tile so when following path not collide with map and add unit to PlayState */
-	AS3_STORE_WB(FlxSprite *, self->_unit, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (uint32_t)(((int64_t)self->TILE_WIDTH - 2)), (uint32_t)(((int64_t)self->TILE_HEIGHT - 2)), 0xffff0000u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_unit, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (uint32_t)(((int64_t)self->TILE_WIDTH - 2)), (uint32_t)(((int64_t)self->TILE_HEIGHT - 2)), 0xffff0000u, false, NULL));
 	self->_action = self->ACTION_IDLE;
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_unit);
 	/* Add button move to goal to PlayState */
-	AS3_STORE_WB(FlxButton *, self->_btnFindPath, FlxButton_new(320, 10, "Move To Goal", any_fn(self, (void *)PlayState_moveToGoal)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnFindPath, FlxButton_new(320, 10, "Move To Goal", any_fn(self, (void *)PlayState_moveToGoal)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_btnFindPath);
 	/* Add button stop unit to PlayState */
-	AS3_STORE_WB(FlxButton *, self->_btnStopUnit, FlxButton_new(320, 30, "Stop Unit", any_fn(self, (void *)PlayState_stopUnit)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnStopUnit, FlxButton_new(320, 30, "Stop Unit", any_fn(self, (void *)PlayState_stopUnit)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_btnStopUnit);
 	/* Add button reset unit to PlayState */
-	AS3_STORE_WB(FlxButton *, self->_btnResetUnit, FlxButton_new(320, 50, "Reset Unit", any_fn(self, (void *)PlayState_resetUnit)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnResetUnit, FlxButton_new(320, 50, "Reset Unit", any_fn(self, (void *)PlayState_resetUnit)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_btnResetUnit);
 	/* Add button quit to PlayState */
-	AS3_STORE_WB(FlxButton *, self->_btnQuit, FlxButton_new(320, 70, "Quit", any_fn(self, (void *)PlayState_backToMenu)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnQuit, FlxButton_new(320, 70, "Quit", any_fn(self, (void *)PlayState_backToMenu)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_btnQuit);
 	/* Add label for legend */
-	AS3_STORE_WB(FlxText *, self->_legends, FlxText_new(320, 90, 100, "Tap the map below\nto place or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path", true));
+	AS3_STORE_FIELD(FlxText *, self, self->_legends, FlxText_new(320, 90, 100, "Tap the map below\nto place or\nremove tile\n\nLegends:\nRed:Unit\nYellow:Goal\nBlue:Wall\nWhite:Path", true));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_legends);
 }
 
@@ -84,14 +84,14 @@ void PlayState_destroy(PlayState *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	AS3_STORE_WB(FlxTilemap *, self->_map, NULL);
-	AS3_STORE_WB(FlxSprite *, self->_goal, NULL);
-	AS3_STORE_WB(FlxSprite *, self->_unit, NULL);
-	AS3_STORE_WB(FlxButton *, self->_btnFindPath, NULL);
-	AS3_STORE_WB(FlxButton *, self->_btnStopUnit, NULL);
-	AS3_STORE_WB(FlxButton *, self->_btnResetUnit, NULL);
-	AS3_STORE_WB(FlxButton *, self->_btnQuit, NULL);
-	AS3_STORE_WB(FlxText *, self->_legends, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->_map, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_goal, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_unit, NULL);
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnFindPath, NULL);
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnStopUnit, NULL);
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnResetUnit, NULL);
+	AS3_STORE_FIELD(FlxButton *, self, self->_btnQuit, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_legends, NULL);
 }
 
 void PlayState_update(PlayState *self)
