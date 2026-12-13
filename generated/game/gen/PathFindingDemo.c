@@ -21,6 +21,7 @@ static const GameVT PathFindingDemo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef PathFindingDemo_gcRefs[] = {
 	{(uint16_t)offsetof(PathFindingDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PathFindingDemo, scale9Grid), 0},
 	{(uint16_t)offsetof(PathFindingDemo, _cacheBd), 0},
-	{(uint16_t)offsetof(PathFindingDemo, _cacheM), 0},
 	{(uint16_t)offsetof(PathFindingDemo, _ct), 0},
 	{(uint16_t)offsetof(PathFindingDemo, focusRect), 1},
 	{(uint16_t)offsetof(PathFindingDemo, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class PathFindingDemo_class = {
 	"PathFindingDemo", &FlxGame_class, (void *(*)(void))PathFindingDemo_new,
 	.gvt = &PathFindingDemo_gvt,
 	.gcRefs = PathFindingDemo_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 PathFindingDemo *PathFindingDemo_new(void)
