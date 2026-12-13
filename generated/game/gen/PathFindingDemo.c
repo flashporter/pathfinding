@@ -14,6 +14,8 @@ static const GameVT PathFindingDemo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT PathFindingDemo_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef PathFindingDemo_gcRefs[] = {
+	{(uint16_t)offsetof(PathFindingDemo, _listeners), 1},
+	{(uint16_t)offsetof(PathFindingDemo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PathFindingDemo, name), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _mask), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _maskOwner), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _parent), 0},
+	{(uint16_t)offsetof(PathFindingDemo, loadedBy), 0},
+	{(uint16_t)offsetof(PathFindingDemo, blendMode), 0},
+	{(uint16_t)offsetof(PathFindingDemo, filters), 0},
+	{(uint16_t)offsetof(PathFindingDemo, scrollRect), 0},
+	{(uint16_t)offsetof(PathFindingDemo, opaqueBackground), 1},
+	{(uint16_t)offsetof(PathFindingDemo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PathFindingDemo, scale9Grid), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _cacheBd), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _cacheM), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _ct), 0},
+	{(uint16_t)offsetof(PathFindingDemo, focusRect), 1},
+	{(uint16_t)offsetof(PathFindingDemo, contextMenu), 1},
+	{(uint16_t)offsetof(PathFindingDemo, _children), 0},
+	{(uint16_t)offsetof(PathFindingDemo, hitArea), 0},
+	{(uint16_t)offsetof(PathFindingDemo, soundTransform), 1},
+	{(uint16_t)offsetof(PathFindingDemo, _graphics), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _state), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _mouse), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _iState), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _requestedState), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _focus), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _soundTray), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _soundTrayBars), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _debugger), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _replay), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _replayCallback), 1},
+};
 const As3Class PathFindingDemo_class = {
 	"PathFindingDemo", &FlxGame_class, (void *(*)(void))PathFindingDemo_new,
 	.gvt = &PathFindingDemo_gvt,
+	.gcRefs = PathFindingDemo_gcRefs,
+	.gcRefCount = 33,
 };
 
 PathFindingDemo *PathFindingDemo_new(void)
 {
 	if (!PathFindingDemo_inited)
 		PathFindingDemo_static_init();
-	PathFindingDemo *self = as3_alloc_obj(sizeof *self);
+	PathFindingDemo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PathFindingDemo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
