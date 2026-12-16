@@ -152,11 +152,12 @@ void PlayState_moveToGoal(PlayState *self)
 
 void PlayState_stopUnit(PlayState *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	/* Stop unit and destroy unit path */
 	self->_action = self->ACTION_IDLE;
 	FlxObject_stopFollowingPath((FlxObject *)self->_unit, true);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_unit)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_unit)->velocity)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, self->_unit)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_unit)->velocity)->y = 0);
 }
 
 void PlayState_resetUnit(PlayState *self)
