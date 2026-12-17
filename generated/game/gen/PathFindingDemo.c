@@ -43,6 +43,7 @@ static const As3GcRef PathFindingDemo_gcRefs[] = {
 	{(uint16_t)offsetof(PathFindingDemo, opaqueBackground), 1},
 	{(uint16_t)offsetof(PathFindingDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PathFindingDemo, scale9Grid), 0},
+	{(uint16_t)offsetof(PathFindingDemo, _clipBd), 0},
 	{(uint16_t)offsetof(PathFindingDemo, _cacheBd), 0},
 	{(uint16_t)offsetof(PathFindingDemo, _ct), 0},
 	{(uint16_t)offsetof(PathFindingDemo, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class PathFindingDemo_class = {
 	"PathFindingDemo", &FlxGame_class, (void *(*)(void))PathFindingDemo_new,
 	.gvt = &PathFindingDemo_gvt,
 	.gcRefs = PathFindingDemo_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 PathFindingDemo *PathFindingDemo_new(void)
