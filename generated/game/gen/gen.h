@@ -2597,6 +2597,7 @@ extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
 extern int32_t DisplayObject_BAKES_PER_FRAME;
+extern bool DisplayObject_bakeOff;
 extern int32_t DisplayObject_bakeBudget;
 extern int32_t DisplayObject_layerFrame;
 extern int32_t DisplayObject_CACHE_MAX_PIXELS;
