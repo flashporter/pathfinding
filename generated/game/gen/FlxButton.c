@@ -66,6 +66,7 @@ const As3Class FlxButton_class = {
 	.gvt = &FlxButton_gvt,
 	.gcRefs = FlxButton_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "org.flixel::FlxButton",
 };
 
 FlxButton *FlxButton_new(Number X, Number Y, const char *Label, Any OnClick)
