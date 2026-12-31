@@ -1,0 +1,11 @@
+org/flixel/data/logo_light.png
+org/flixel/data/logo.png
+org/flixel/data/logo_corners.png
+@system 16
+@system 8
+org/flixel/data/default.png
+@system 32
+org/flixel/data/cursor.png
+
+assets/tiles.png
+org/flixel/data/button.png
