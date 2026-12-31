@@ -4,7 +4,9 @@
 
 ## Play
 
-Copy `pathfinding.3dsx` to `SD:/3ds/` and start it from the Homebrew Launcher, or install `pathfinding.cia` with FBI and start it from the HOME menu. Sound needs `SD:/3ds/dspfirm.cdc` (dumped from your own console). Saves go to `SD:/3ds/pathfinding/`.
+Copy `pathfinding.3dsx` to `SD:/3ds/` and start it from the Homebrew Launcher, or install `pathfinding.cia` with FBI and start it from the HOME menu. Saves go to `SD:/3ds/pathfinding/`.
+
+On a console without `SD:/3ds/dspfirm.cdc` the sound is played by [OpenDSP](https://github.com/Cellenseres/OpenDSP) (Cellenseres, BSD 2-Clause: `engine/vendor/opendsp/LICENSE`).
 
 START + SELECT leaves the game.
 
